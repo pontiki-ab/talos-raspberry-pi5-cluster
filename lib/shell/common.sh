@@ -199,7 +199,7 @@ factory_schematic_id() {
 }
 
 # Accepts `true` and `1`, because callers use both. A missed spelling would prompt in an unattended run and abort.
-assume_yes() { case "${ASSUME_YES:-}" in true | 1 | yes | YES) return 0 ;; *) return 1 ;; esac }
+assume_yes() { case "${ASSUME_YES:-}" in true | 1 | yes | YES) return 0 ;; *) return 1 ;; esac; }
 
 confirm() {
   assume_yes && return 0
@@ -334,9 +334,9 @@ wait_replication_healthy() {
   while :; do
     NODE="$node" REPLICATION_HEALTH_TIMEOUT="$REPLICATION_HEALTH_TIMEOUT" \
       "$PRE_DRAIN_HEALTH_HOOK" > /dev/null 2>&1 && {
-      printf ' ok\n'
-      return 0
-    }
+        printf ' ok\n'
+        return 0
+      }
     [ "$(date +%s)" -ge "$deadline" ] && die "replicated stores not healthy after ${REPLICATION_HEALTH_TIMEOUT}s. Run ${PRE_DRAIN_HEALTH_HOOK} to see why, fix it, then re-run."
     printf '.'
     sleep 15
