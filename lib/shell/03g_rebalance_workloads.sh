@@ -63,7 +63,7 @@ for d in json.load(sys.stdin)["items"]:
     else:                            verdict = "DO\t"
     print(f"{verdict}\t{ns}\t{name}")
 ')" || die "could not list deployments"
-  printf '%s\n' "$SELECTION" | grep -q . || die "no deployments found. Is this the right cluster?"
+  grep -q . <<< "$SELECTION" || die "no deployments found. Is this the right cluster?"
   say "skipping"
   printf '%s\n' "$SELECTION" | awk -F'\t' '$1=="SKIP"{printf "   %s/%s  (%s)\n", $3, $4, $2}'
 }
