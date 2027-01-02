@@ -19,17 +19,17 @@ jobs:
     runs-on: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pontiki-ab/gha/.github/actions/shell-checks@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
+      - uses: pontiki-ab/gha/.github/actions/shell-checks@796ae71759c4cd39e401cc9196281d7cf487d06e # v2.16.0
 
   yaml:
     name: yaml
     runs-on: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pontiki-ab/gha/.github/actions/yaml-checks@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
-      - uses: pontiki-ab/gha/.github/actions/validate-renovate-config@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
+      - uses: pontiki-ab/gha/.github/actions/yaml-checks@796ae71759c4cd39e401cc9196281d7cf487d06e # v2.16.0
+      - uses: pontiki-ab/gha/.github/actions/validate-renovate-config@796ae71759c4cd39e401cc9196281d7cf487d06e # v2.16.0
       # Schema-checks what 03d applies. Core types only, so a kind with no schema is a mistake, not a skip.
-      - uses: pontiki-ab/gha/.github/actions/kubeconform@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
+      - uses: pontiki-ab/gha/.github/actions/kubeconform@796ae71759c4cd39e401cc9196281d7cf487d06e # v2.16.0
         with:
           paths: lib/k8s/*.yaml
           crd-catalog: 'false'
